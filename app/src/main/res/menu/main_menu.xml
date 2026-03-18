@@ -4,8 +4,8 @@
 
     <item
         android:id="@+id/bookFragment"
-        android:title="Book" />
+        android:title="Books" />
     <item
         android:id="@+id/authorsFragment"
-        android:title="authorsFragment" />
+        android:title="Authors" />
 </menu>
