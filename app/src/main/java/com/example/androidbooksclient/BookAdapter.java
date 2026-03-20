@@ -8,6 +8,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
+
+    private OnBookListener onBookListener;
     private final String[] books = {
             "Le portrait de dorian gray",
             "Le portrait de dorian gray",
@@ -76,7 +78,15 @@ public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
             "Le portrait de dorian gray",
             "Le portrait de dorian gray",
             "Le portrait de dorian gray",
+            "Le portrait de dorian gray",
+            "Le portrait de dorian gray",
+            "Le portrait de dorian gray",
+            "Le portrait de dorian gray",
     };
+
+    public BookAdapter(OnBookListener onBookListener ) {
+        this.onBookListener= onBookListener;
+    }
 
 
     @NonNull
@@ -84,7 +94,7 @@ public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
     public BookViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.book_view_holder, parent, false);
-        return new BookViewHolder(view);
+        return new BookViewHolder(view,onBookListener);
     }
 
     @Override
@@ -96,4 +106,8 @@ public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
     public int getItemCount() {
         return books.length;
     }
+    public interface OnBookListener{
+        void onBookClick(int position);
+    }
+
 }

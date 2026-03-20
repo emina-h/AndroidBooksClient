@@ -15,4 +15,9 @@
         android:name="com.example.androidbooksclient.BookFragment"
         android:label="fragment_book"
         tools:layout="@layout/fragment_book" />
+    <fragment
+        android:id="@+id/bookDetailsFragment"
+        android:name="com.example.androidbooksclient.BookDetailsFragment"
+        android:label="fragment_book_details"
+        tools:layout="@layout/fragment_book_details" />
 </navigation>
