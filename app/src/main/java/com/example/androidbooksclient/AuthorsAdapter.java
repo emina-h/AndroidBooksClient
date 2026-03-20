@@ -35,6 +35,11 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
             "Gustave Flaubert",
             "Emily Brontë"
     };
+    private final OnAuthorListener onAuthorListener;
+
+    public AuthorsAdapter(OnAuthorListener onAuthorListener) {
+        this.onAuthorListener = onAuthorListener;
+    }
 
 
     @NonNull
@@ -42,7 +47,7 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
     public AuthorViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.author_view_holder, parent, false);
-        return new AuthorViewHolder(view);
+        return new AuthorViewHolder(view, this.onAuthorListener);
     }
 
     @Override
@@ -53,5 +58,9 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
     @Override
     public int getItemCount() {
         return authors.length;
+    }
+
+    public interface OnAuthorListener {
+        void onAuthorClick(int position);
     }
 }
