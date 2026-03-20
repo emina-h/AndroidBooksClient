@@ -1,4 +1,4 @@
-package com.example.androidbooksclient;
+package com.example.androidbooksclient.view;
 
 import android.os.Bundle;
 
@@ -10,9 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.View;
 
-/**
- * A simple {@link Fragment} subclass.
- */
+import com.example.androidbooksclient.R;
+
 public class AuthorsFragment extends Fragment implements AuthorsAdapter.OnAuthorListener {
 
     public AuthorsFragment() {
