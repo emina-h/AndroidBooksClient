@@ -8,11 +8,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -36,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
         assert navHost != null;
         NavController navController = navHost.getNavController();
         BottomNavigationView bnv = findViewById(R.id.bottomNavigationView);
-        NavigationUI.setupWithNavController(bnv,navController);
+        NavigationUI.setupWithNavController(bnv, navController);
+
+        bnv.setOnItemReselectedListener(item -> navController.popBackStack(item.getItemId(), false));
     }
 }
