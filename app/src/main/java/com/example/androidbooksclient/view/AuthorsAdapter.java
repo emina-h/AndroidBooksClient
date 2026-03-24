@@ -1,4 +1,4 @@
-package com.example.androidbooksclient;
+package com.example.androidbooksclient.view;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,9 +7,11 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.androidbooksclient.R;
+
 
 public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
-    private final String[] authors = {
+    private final String[] _authors = {
             "Gabriel García Márquez",
             "Jane Austen",
             "Haruki Murakami",
@@ -35,10 +37,10 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
             "Gustave Flaubert",
             "Emily Brontë"
     };
-    private final OnAuthorListener onAuthorListener;
+    private final OnAuthorListener _onAuthorListener;
 
     public AuthorsAdapter(OnAuthorListener onAuthorListener) {
-        this.onAuthorListener = onAuthorListener;
+        this._onAuthorListener = onAuthorListener;
     }
 
 
@@ -47,17 +49,17 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
     public AuthorViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.author_view_holder, parent, false);
-        return new AuthorViewHolder(view, this.onAuthorListener);
+        return new AuthorViewHolder(view, this._onAuthorListener);
     }
 
     @Override
     public void onBindViewHolder(@NonNull AuthorViewHolder holder, int position) {
-        holder.getAuthorNameTextView().setText(authors[position]);
+        holder.getAuthorNameTextView().setText(_authors[position]);
     }
 
     @Override
     public int getItemCount() {
-        return authors.length;
+        return _authors.length;
     }
 
     public interface OnAuthorListener {
