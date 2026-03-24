@@ -6,7 +6,7 @@
     tools:context=".view.AuthorDetailsFragment">
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/authorDesc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"

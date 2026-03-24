@@ -1,4 +1,4 @@
-package com.example.androidbooksclient;
+package com.example.androidbooksclient.view;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,17 +7,20 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.androidbooksclient.R;
+
+
 public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
 
     private OnBookListener onBookListener;
     private final String[] books = {
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
+            "Un portrait de dorian gray",
+            "Le pordsqxqsxtrait de dorian gray",
+            "Le portrqait de dorian gray",
+            "Le portrait sde dorian gray",
+            "Le portrait xqde dorian gray",
+            "Le portrait dxe dorixqan gray",
+            "Le poxsqrtrait de dorian gray",
             "Le portrait de dorian gray",
             "Le portrait de dorian gray",
             "Le portrait de dorian gray",

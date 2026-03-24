@@ -1,10 +1,13 @@
-package com.example.androidbooksclient;
+package com.example.androidbooksclient.view;
 
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.androidbooksclient.R;
+
 public class BookViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
 
     private BookAdapter.OnBookListener onBookListener;

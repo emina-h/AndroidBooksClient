@@ -22,7 +22,7 @@
         tools:layout="@layout/fragment_author_details" />
     <fragment
         android:id="@+id/bookDetailsFragment"
-        android:name="com.example.androidbooksclient.BookDetailsFragment"
+        android:name="com.example.androidbooksclient.view.BookDetailsFragment"
         android:label="fragment_book_details"
         tools:layout="@layout/fragment_book_details" />
 </navigation>

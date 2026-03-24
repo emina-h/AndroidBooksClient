@@ -14,6 +14,10 @@ import com.example.androidbooksclient.R;
 
 public class AuthorsFragment extends Fragment implements AuthorsAdapter.OnAuthorListener {
 
+    public static final String REQUEST_KEY = "AuthorRKey";
+    public static final String MESSAGE_KEY = "AuthorMKey";
+
+
     public AuthorsFragment() {
         super(R.layout.fragment_authors);
     }
@@ -28,6 +32,9 @@ public class AuthorsFragment extends Fragment implements AuthorsAdapter.OnAuthor
 
     @Override
     public void onAuthorClick(int position) {
+        Bundle bundle=new Bundle();
+        bundle.putString(MESSAGE_KEY,Integer.toString(position));
+        getParentFragmentManager().setFragmentResult(REQUEST_KEY,bundle);
         Navigation.findNavController(requireView()).navigate(R.id.authorDetailsFragment);
     }
 }

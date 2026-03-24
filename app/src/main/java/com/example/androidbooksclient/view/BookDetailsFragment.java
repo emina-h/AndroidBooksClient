@@ -1,4 +1,4 @@
-package com.example.androidbooksclient;
+package com.example.androidbooksclient.view;
 
 import android.os.Bundle;
 
@@ -9,6 +9,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import com.example.androidbooksclient.R;
 
 public class BookDetailsFragment extends Fragment {
 
