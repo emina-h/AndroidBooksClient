@@ -19,6 +19,7 @@ public class AuthorsViewModel extends ViewModel {
         if (_authors == null) {
             _authors = new MutableLiveData<>();
         }
+        _repository.getAllAuthors(_authors);
         return _authors;
     }
 

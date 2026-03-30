@@ -5,6 +5,14 @@ import retrofit2.Call;
 import retrofit2.http.GET;
 
 public interface BooksAPIService {
-    @GET("http://localhost:3000")
-    Call<ResponseBody> getData();
+    @GET("authors")
+    Call<ResponseBody> getAuthors();
+
+    @GET("books")
+    Call<ResponseBody> getBooks();
+
+    @GET("tags")
+    Call<ResponseBody> getTags();
+
+
 }

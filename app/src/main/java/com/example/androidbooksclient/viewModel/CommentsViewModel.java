@@ -19,6 +19,7 @@ public class CommentsViewModel extends ViewModel {
         if (_comments == null) {
             _comments = new MutableLiveData<List<Comment>>();
         }
+        //_repository.getAllComments(_comments);
         return _comments;
     }
 

@@ -19,6 +19,7 @@ public class TagsViewModel extends ViewModel {
         if (_tags == null) {
             _tags = new MutableLiveData<List<Tag>>();
         }
+        _repository.getAllTags(_tags);
         return _tags;
     }
 

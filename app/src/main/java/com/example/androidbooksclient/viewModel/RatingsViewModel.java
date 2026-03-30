@@ -19,6 +19,7 @@ public class RatingsViewModel extends ViewModel {
         if (_ratings == null) {
             _ratings = new MutableLiveData<List<Rating>>();
         }
+        //_repository.getAllRatings(_ratings);
         return _ratings;
     }
 

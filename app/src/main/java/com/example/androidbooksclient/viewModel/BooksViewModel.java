@@ -19,6 +19,7 @@ public class BooksViewModel extends ViewModel {
         if (_books == null) {
             _books = new MutableLiveData<List<Book>>();
         }
+        _repository.getAllBooks(_books);
         return _books;
     }
 

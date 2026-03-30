@@ -19,7 +19,7 @@ public class UsersViewModel extends ViewModel {
         if (_users == null) {
             _users = new MutableLiveData<List<User>>();
         }
-        _repository.getAllUsers(_users);
+        //_repository.getAllUsers(_users);
         return _users;
     }
 
