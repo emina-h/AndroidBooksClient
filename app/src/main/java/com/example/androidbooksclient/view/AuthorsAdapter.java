@@ -8,41 +8,24 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.androidbooksclient.R;
+import com.example.androidbooksclient.model.Author;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
-    private final String[] _authors = {
-            "Gabriel García Márquez",
-            "Jane Austen",
-            "Haruki Murakami",
-            "Albert Camus",
-            "Virginia Woolf",
-            "Franz Kafka",
-            "Chimamanda Ngozi Adichie",
-            "Ernest Hemingway",
-            "Simone de Beauvoir",
-            "Italo Calvino",
-            "Toni Morrison",
-            "Jorge Luis Borges",
-            "Marcel Proust",
-            "Agatha Christie",
-            "Fiodor Dostoïevski",
-            "George Orwell",
-            "Toni Morrison",
-            "Umberto Eco",
-            "J.K. Rowling",
-            "Charles Dickens",
-            "Mary Shelley",
-            "Leo Tolstoï",
-            "Gustave Flaubert",
-            "Emily Brontë"
-    };
+    private List<Author> _authors = new ArrayList<>();
     private final OnAuthorListener _onAuthorListener;
 
     public AuthorsAdapter(OnAuthorListener onAuthorListener) {
         this._onAuthorListener = onAuthorListener;
     }
 
+    public void setAuthors(List<Author> authors) {
+        this._authors = authors;
+        notifyDataSetChanged();
+    }
 
     @NonNull
     @Override
@@ -54,12 +37,13 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull AuthorViewHolder holder, int position) {
-        holder.getAuthorNameTextView().setText(_authors[position]);
+        Author author = _authors.get(position);
+        holder.getAuthorNameTextView().setText(author.get_firstname() + " " + author.get_lastname());
     }
 
     @Override
     public int getItemCount() {
-        return _authors.length;
+        return _authors.size();
     }
 
     public interface OnAuthorListener {

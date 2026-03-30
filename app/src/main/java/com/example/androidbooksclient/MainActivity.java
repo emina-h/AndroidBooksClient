@@ -7,10 +7,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
+import com.example.androidbooksclient.viewModel.UsersViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -36,5 +38,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(bnv, navController);
 
         bnv.setOnItemReselectedListener(item -> navController.popBackStack(item.getItemId(), false));
+
     }
 }

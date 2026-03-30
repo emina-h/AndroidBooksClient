@@ -1,17 +1,19 @@
 package com.example.androidbooksclient.view;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.androidbooksclient.R;
+import com.example.androidbooksclient.viewModel.AuthorsViewModel;
 
 public class AuthorDetailsFragment extends Fragment {
 
-    String authorId;
     public AuthorDetailsFragment() {
         super(R.layout.fragment_author_details);
     }
@@ -19,15 +21,16 @@ public class AuthorDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState){
         super.onViewCreated(view, savedInstanceState);
-        /*view.findViewById(R.id.buttonSadBack).setOnClickListener(v -> {
-            getParentFragmentManager().popBackStack();
-        });*/
-
-        getParentFragmentManager().setFragmentResultListener(AuthorsFragment.REQUEST_KEY,this,(requestKey, result) -> {
-            authorId= result.getString(AuthorsFragment.MESSAGE_KEY);
-            TextView textView = view.findViewById(R.id.authorDesc);
-            textView.setText(authorId);
+        
+        TextView textView = view.findViewById(R.id.authorDesc);
+        
+        AuthorsViewModel model =
+                new ViewModelProvider(requireActivity()).get(AuthorsViewModel.class);
+        
+        model.getSelected().observe(getViewLifecycleOwner(), author -> {
+            if (author != null) {
+                textView.setText(author.get_firstname() + " " + author.get_lastname());
+            }
         });
     }
-
 }

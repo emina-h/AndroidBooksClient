@@ -8,89 +8,25 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.androidbooksclient.R;
+import com.example.androidbooksclient.model.Book;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
 
     private OnBookListener onBookListener;
-    private final String[] books = {
-            "Un portrait de dorian gray",
-            "Le pordsqxqsxtrait de dorian gray",
-            "Le portrqait de dorian gray",
-            "Le portrait sde dorian gray",
-            "Le portrait xqde dorian gray",
-            "Le portrait dxe dorixqan gray",
-            "Le poxsqrtrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gay",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-            "Le portrait de dorian gray",
-    };
+    private List<Book> _books = new ArrayList<>();
 
     public BookAdapter(OnBookListener onBookListener ) {
         this.onBookListener= onBookListener;
     }
 
+    public void setBooks(List<Book> books) {
+        this._books = books;
+        notifyDataSetChanged();
+    }
 
     @NonNull
     @Override
@@ -102,12 +38,13 @@ public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
 
     @Override
     public void onBindViewHolder(@NonNull BookViewHolder holder, int position) {
-        holder.getBookTextView().setText(books[position]);
+        Book book = _books.get(position);
+        holder.getBookTextView().setText(book.get_title());
     }
 
     @Override
     public int getItemCount() {
-        return books.length;
+        return _books.size();
     }
     public interface OnBookListener{
         void onBookClick(int position);

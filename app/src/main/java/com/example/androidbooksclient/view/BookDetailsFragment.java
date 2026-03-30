@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,18 +12,14 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.example.androidbooksclient.R;
+import com.example.androidbooksclient.viewModel.AuthorsViewModel;
+import com.example.androidbooksclient.viewModel.BooksViewModel;
 
 public class BookDetailsFragment extends Fragment {
 
     private String bookId;
     public BookDetailsFragment() {
-        // Required empty public constructor
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_book_details, container, false);
+        super(R.layout.fragment_book_details);
     }
 
     @Override
@@ -32,10 +29,15 @@ public class BookDetailsFragment extends Fragment {
             getParentFragmentManager().popBackStack();
         });*/
 
-        getParentFragmentManager().setFragmentResultListener(BookFragment.REQUEST_KEY,this,(requestKey, result) -> {
-            bookId= result.getString(BookFragment.MESSAGE_KEY);
-            TextView textView = view.findViewById(R.id.bookTitle);
-            textView.setText(bookId);
+        TextView textView = view.findViewById(R.id.bookDesc);
+
+        BooksViewModel model =
+                new ViewModelProvider(requireActivity()).get(BooksViewModel.class);
+
+        model.getSelected().observe(getViewLifecycleOwner(), book -> {
+            if (book != null) {
+                textView.setText(book.get_title());
+            }
         });
     }
 }
