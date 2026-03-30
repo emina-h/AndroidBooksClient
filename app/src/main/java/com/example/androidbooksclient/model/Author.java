@@ -18,5 +18,5 @@ public class Author {
 
     public void set_firstname(String firstname) { this._firstname = firstname; }
     public void set_lastname(String lastname) { this._lastname = lastname; }
-
+    public void set_books(Book[] books) { this._books = books; }
 }
