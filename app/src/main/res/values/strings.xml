@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Android Books Client</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="titre_du_livre">Titre du Livre</string>
     <string name="ann_e_de_publication">Année de publication</string>
     <string name="auteur">Auteur</string>
@@ -13,5 +12,5 @@
     <string name="books">Books</string>
     <string name="authors">Authors</string>
     <string name="author_name">Nom de l\'auteur</string>
-    <string name="liste_des_livres">Liste des livres</string>
+    <string name="no_books_yet">No books yet</string>
 </resources>
