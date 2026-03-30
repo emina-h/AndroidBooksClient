@@ -7,13 +7,12 @@ import androidx.lifecycle.ViewModel;
 import com.example.androidbooksclient.db.MyDataRepository;
 import com.example.androidbooksclient.model.Author;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AuthorsViewModel extends ViewModel {
     private final MyDataRepository _repository = new MyDataRepository();
     private MutableLiveData<List<Author>> _authors;
-    private final MutableLiveData<Author> _selectedAuthor = new MutableLiveData<Author>();
+    private final MutableLiveData<Author> _selectedAuthor = new MutableLiveData<>();
 
     public LiveData<List<Author>> getAuthors() {
         if (_authors == null) {

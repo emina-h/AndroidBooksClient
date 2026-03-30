@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,25 +7,72 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
             android:id="@+id/bookTitle"
             android:layout_width="match_parent"
-            android:layout_height="201dp"
-            android:text="Titre du Livre" />
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:text="@string/titre_du_livre" />
 
         <TextView
-            android:id="@+id/bookDesc"
+            android:id="@+id/bookYear"
             android:layout_width="match_parent"
-            android:layout_height="322dp"
-            android:text="Description du livre" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ann_e_de_publication" />
 
         <TextView
-            android:id="@+id/textView4"
+            android:id="@+id/bookAuthor"
             android:layout_width="match_parent"
-            android:layout_height="158dp"
-            android:text="Tags du livre" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/auteur" />
+
+        <TextView
+            android:id="@+id/bookTags"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tags" />
+
+        <TextView
+            android:id="@+id/bookAverageRating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textStyle="italic"
+            android:text="@string/rating_moyen" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/ratings"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/bookRatings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/liste_des_ratings" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/comments"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/bookComments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/liste_des_commentaires" />
+
     </LinearLayout>
 </FrameLayout>

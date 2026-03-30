@@ -12,13 +12,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 
 import com.example.androidbooksclient.R;
+import com.example.androidbooksclient.model.Book;
 import com.example.androidbooksclient.viewModel.BooksViewModel;
+
+import java.util.List;
 
 public class BookFragment extends Fragment implements BookAdapter.OnBookListener {
 
     public static final String REQUEST_KEY = "BookRKey";
     public static final String MESSAGE_KEY = "BookMKey";
     private BookAdapter _adapter;
+    private BooksViewModel _viewModel;
 
     public BookFragment() {
         super(R.layout.fragment_book);
@@ -28,7 +32,7 @@ public class BookFragment extends Fragment implements BookAdapter.OnBookListener
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        BooksViewModel _viewModel = new ViewModelProvider(requireActivity()).get(BooksViewModel.class);
+        _viewModel = new ViewModelProvider(requireActivity()).get(BooksViewModel.class);
 
         RecyclerView recyclerView = view.findViewById(R.id.bookRecycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext()));
@@ -40,9 +44,10 @@ public class BookFragment extends Fragment implements BookAdapter.OnBookListener
 
     @Override
     public void onBookClick(int position) {
-        Bundle bundle = new Bundle();
-        bundle.putString(MESSAGE_KEY, Integer.toString(position));
-        getParentFragmentManager().setFragmentResult(REQUEST_KEY, bundle);
-        Navigation.findNavController(requireView()).navigate(R.id.bookDetailsFragment);
+        List<Book> books = _viewModel.getBooks().getValue();
+        if (books != null && position < books.size()) {
+            _viewModel.select(books.get(position));
+            Navigation.findNavController(requireView()).navigate(R.id.bookDetailsFragment);
+        }
     }
 }

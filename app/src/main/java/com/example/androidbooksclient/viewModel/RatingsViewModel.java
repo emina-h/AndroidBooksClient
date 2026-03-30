@@ -7,17 +7,16 @@ import androidx.lifecycle.ViewModel;
 import com.example.androidbooksclient.db.MyDataRepository;
 import com.example.androidbooksclient.model.Rating;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RatingsViewModel extends ViewModel {
     private final MyDataRepository _repository = new MyDataRepository();
     private MutableLiveData<List<Rating>> _ratings;
-    private final MutableLiveData<Rating> _selectedRating = new MutableLiveData<Rating>();
+    private final MutableLiveData<Rating> _selectedRating = new MutableLiveData<>();
 
     public MutableLiveData<List<Rating>> getRatings() {
         if (_ratings == null) {
-            _ratings = new MutableLiveData<List<Rating>>();
+            _ratings = new MutableLiveData<>();
         }
         //_repository.getAllRatings(_ratings);
         return _ratings;

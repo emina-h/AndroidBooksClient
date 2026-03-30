@@ -25,6 +25,7 @@ public class Book {
     public Comment[] get_comments() { return this._comments; }
     public Rating[] get_ratings() { return this._ratings; }
 
+    public void set_id(int id) { this._id = id; }
     public void set_title(String title) { this._title = title; }
     public void set_publication_year(Integer publicationYear) { this._publication_year = publicationYear; }
     public void set_authorId(int authorId) { this._authorId = authorId; }

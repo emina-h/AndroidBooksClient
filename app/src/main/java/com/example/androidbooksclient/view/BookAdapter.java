@@ -16,7 +16,7 @@ import java.util.List;
 
 public class BookAdapter extends RecyclerView.Adapter<BookViewHolder>{
 
-    private OnBookListener onBookListener;
+    private final OnBookListener onBookListener;
     private List<Book> _books = new ArrayList<>();
 
     public BookAdapter(OnBookListener onBookListener ) {

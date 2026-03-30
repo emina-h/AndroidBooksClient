@@ -1,5 +1,6 @@
 package com.example.androidbooksclient.view;
 
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,6 +36,7 @@ public class AuthorsAdapter extends RecyclerView.Adapter<AuthorViewHolder> {
         return new AuthorViewHolder(view, this._onAuthorListener);
     }
 
+    @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull AuthorViewHolder holder, int position) {
         Author author = _authors.get(position);

@@ -18,6 +18,7 @@ public class AuthorDetailsFragment extends Fragment {
         super(R.layout.fragment_author_details);
     }
 
+    @SuppressLint("SetTextI18n")
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState){
         super.onViewCreated(view, savedInstanceState);
