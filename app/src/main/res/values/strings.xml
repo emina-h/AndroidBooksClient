@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">Android Books Client</string>
+    <string name="titre_du_livre">Titre du Livre</string>
+    <string name="ann_e_de_publication">Année de publication</string>
+    <string name="auteur">Auteur</string>
+    <string name="tags">Tags</string>
+    <string name="rating_moyen">Rating moyen</string>
+    <string name="ratings">Ratings:</string>
+    <string name="liste_des_ratings">Liste des ratings</string>
+    <string name="comments">Comments:</string>
+    <string name="liste_des_commentaires">Liste des commentaires</string>
+    <string name="books">Books</string>
+    <string name="authors">Authors</string>
+    <string name="author_name">Nom de l\'auteur</string>
+    <string name="no_books_yet">No books yet</string>
 </resources>

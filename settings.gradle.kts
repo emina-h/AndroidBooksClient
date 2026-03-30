@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android(Books Client"
+rootProject.name = "Android Books Client"
 include(":app")
