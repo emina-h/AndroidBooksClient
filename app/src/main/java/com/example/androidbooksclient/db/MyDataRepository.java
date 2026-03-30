@@ -54,7 +54,8 @@ public class MyDataRepository {
                         Book[] books = new Book[array.length()];
                         for (int i = 0; i < array.length(); i++) {
                             JSONObject obj = array.getJSONObject(i);
-                            books[i] = new Book(obj.getString("title"), obj.getInt("publication_year"), obj.getInt("authorId"));
+                            Integer year = obj.isNull("publication_year") ? null : obj.optInt("publication_year");
+                            books[i] = new Book(obj.getString("title"), year, obj.getInt("authorId"));
                         }
                         booksData.setValue(books);
                     }
@@ -101,7 +102,8 @@ public class MyDataRepository {
                         List<Book> list = new ArrayList<>();
                         for (int i = 0; i < array.length(); i++) {
                             JSONObject obj = array.getJSONObject(i);
-                            Book b = new Book(obj.getString("title"), obj.optInt("publication_year"), obj.getInt("authorId"));
+                            Integer year = obj.isNull("publication_year") ? null : obj.optInt("publication_year");
+                            Book b = new Book(obj.getString("title"), year, obj.getInt("authorId"));
                             b.set_id(obj.getInt("id"));
                             list.add(b);
                         }
@@ -125,7 +127,8 @@ public class MyDataRepository {
                 try {
                     if (response.isSuccessful() && response.body() != null) {
                         JSONObject obj = new JSONObject(response.body().string());
-                        Book b = new Book(obj.getString("title"), obj.optInt("publication_year"), obj.getInt("authorId"));
+                        Integer year = obj.isNull("publication_year") ? null : obj.optInt("publication_year");
+                        Book b = new Book(obj.getString("title"), year, obj.getInt("authorId"));
                         b.set_id(obj.getInt("id"));
                         bookDetail.setValue(b);
                     }
