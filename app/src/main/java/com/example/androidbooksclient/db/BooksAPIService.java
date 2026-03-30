@@ -12,6 +12,9 @@ public interface BooksAPIService {
     @GET("authors/{id}")
     Call<ResponseBody> getAuthor(@Path("id") int id);
 
+    @GET("authors/{id}/books")
+    Call<ResponseBody> getAuthorBooks(@Path("id") int id);
+
     @GET("books")
     Call<ResponseBody> getBooks();
 

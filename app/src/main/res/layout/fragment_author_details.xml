@@ -5,12 +5,26 @@
     android:layout_height="match_parent"
     tools:context=".view.AuthorDetailsFragment">
 
-    <TextView
-        android:id="@+id/authorDesc"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/d_tails_de_l_auteur"
-        android:textSize="24sp" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
+        <TextView
+            android:id="@+id/authorName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:text="@string/author_name"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/authorBooks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/liste_des_livres" />
+
+    </LinearLayout>
 </FrameLayout>

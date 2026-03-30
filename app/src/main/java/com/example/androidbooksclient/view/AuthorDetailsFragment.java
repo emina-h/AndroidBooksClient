@@ -23,14 +23,30 @@ public class AuthorDetailsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState){
         super.onViewCreated(view, savedInstanceState);
         
-        TextView textView = view.findViewById(R.id.authorDesc);
+        TextView nameView = view.findViewById(R.id.authorName);
+        TextView booksView = view.findViewById(R.id.authorBooks);
         
         AuthorsViewModel model =
                 new ViewModelProvider(requireActivity()).get(AuthorsViewModel.class);
         
         model.getSelected().observe(getViewLifecycleOwner(), author -> {
             if (author != null) {
-                textView.setText(author.get_firstname() + " " + author.get_lastname());
+                nameView.setText(author.get_firstname() + " " + author.get_lastname());
+            }
+        });
+
+        model.getSelectedAuthorBooks().observe(getViewLifecycleOwner(), books -> {
+            if (booksView != null) {
+                if (books != null && books.length > 0) {
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i < books.length; i++) {
+                        sb.append(books[i].get_title());
+                        if (i < books.length - 1) sb.append("\n");
+                    }
+                    booksView.setText(sb.toString());
+                } else {
+                    booksView.setText("No books yet");
+                }
             }
         });
     }

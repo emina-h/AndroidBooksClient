@@ -16,6 +16,7 @@ public class Author {
     public String get_lastname() { return this._lastname; }
     public Book[] get_books() { return this._books; }
 
+    public void set_id(int id) { this._id = id; }
     public void set_firstname(String firstname) { this._firstname = firstname; }
     public void set_lastname(String lastname) { this._lastname = lastname; }
     public void set_books(Book[] books) { this._books = books; }

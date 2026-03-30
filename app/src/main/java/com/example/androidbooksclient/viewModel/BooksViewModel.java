@@ -37,6 +37,13 @@ public class BooksViewModel extends ViewModel {
     }
 
     public void select(Book book) {
+        // Reset old values
+        _selectedBookAuthor.setValue(null);
+        _selectedBookTags.setValue(null);
+        _selectedBookComments.setValue(null);
+        _selectedBookRatings.setValue(null);
+        _selectedBookAverageRating.setValue(null);
+
         _selectedBook.setValue(book);
         if (book != null) {
             _repository.getAuthor(book.get_authorId(), _selectedBookAuthor);

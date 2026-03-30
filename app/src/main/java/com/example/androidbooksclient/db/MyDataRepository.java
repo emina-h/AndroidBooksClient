@@ -28,6 +28,7 @@ public class MyDataRepository {
                         for (int i = 0; i < array.length(); i++) {
                             JSONObject obj = array.getJSONObject(i);
                             Author a = new Author(obj.getString("firstname"), obj.getString("lastname"));
+                            a.set_id(obj.getInt("id"));
                             list.add(a);
                         }
                         foundAuthors.setValue(list);
@@ -42,6 +43,32 @@ public class MyDataRepository {
             }
         });
     }
+
+    public void getAuthorBooks(int authorId, MutableLiveData<Book[]> booksData) {
+        service.getAuthorBooks(authorId).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
+                try {
+                    if (response.isSuccessful() && response.body() != null) {
+                        JSONArray array = new JSONArray(response.body().string());
+                        Book[] books = new Book[array.length()];
+                        for (int i = 0; i < array.length(); i++) {
+                            JSONObject obj = array.getJSONObject(i);
+                            books[i] = new Book(obj.getString("title"), obj.getInt("publication_year"), obj.getInt("authorId"));
+                        }
+                        booksData.setValue(books);
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<ResponseBody> call, @NonNull Throwable t) {
+            }
+        });
+    }
+
 
     public void getAuthor(int authorId, MutableLiveData<Author> authorData) {
         service.getAuthor(authorId).enqueue(new Callback<>() {

@@ -12,5 +12,6 @@
     <string name="liste_des_commentaires">Liste des commentaires</string>
     <string name="books">Books</string>
     <string name="authors">Authors</string>
-    <string name="d_tails_de_l_auteur">Détails de l\'auteur</string>
+    <string name="author_name">Nom de l\'auteur</string>
+    <string name="liste_des_livres">Liste des livres</string>
 </resources>
