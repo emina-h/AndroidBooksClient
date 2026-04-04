@@ -3,7 +3,7 @@
 cloner la racine du dépôt p42-abc, puis :
 ```sh
 curl -fsSL https://bun.com/install | bash
-cd p42-abc/API/books
+cd p42-abc/api/books
 bun install
 cp .env.example .env && echo "JWT_SECRET=\"$(openssl rand -base64 32)\"" >> .env
 bunx prisma migrate deploy
