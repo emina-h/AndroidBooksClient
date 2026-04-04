@@ -184,6 +184,7 @@ Si plus de temps était disponible, nous aurions ajouté :
 * Ajout des FAB pour création
 * Gestion des erreurs utilisateur
 * Ajout d’un système de cache local
+* Meilleure esthétique
 
 ---
 
