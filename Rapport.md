@@ -59,6 +59,7 @@ L’application est structurée en plusieurs couches :
   * `CommentsViewModel`
   * `RatingsViewModel`
   * `TagsViewModel`
+  
   pour future implémentation :
   * `UsersViewModel`
 
@@ -68,6 +69,7 @@ L’application est structurée en plusieurs couches :
     * `Comment`
     * `Rating`
     * `Tag`
+    
     pour future implémentation :
     * `User`
 
