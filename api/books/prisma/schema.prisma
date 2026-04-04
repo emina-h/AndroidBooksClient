@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Author {
+  id        Int    @id @default(autoincrement())
+  firstname String
+  lastname  String
+  books     Book[]
+}
+
+model Book {
+  id               Int       @id @default(autoincrement())
+  title            String
+  authorId         Int
+  publication_year Int?
+  author           Author    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  tags             Tag[]     @relation("BookToTag")
+  comments         Comment[]
+  ratings          Rating[]
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[] @relation("BookToTag")
+}
+
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  password String
+  username String    @unique
+  comments Comment[]
+  ratings  Rating[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  bookId    Int
+}
+
+model Rating {
+  id     Int  @id @default(autoincrement())
+  value  Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+  book   Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  bookId Int
+
+  @@unique([bookId, userId])
+}
