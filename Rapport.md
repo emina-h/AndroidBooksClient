@@ -94,22 +94,22 @@ L’application est structurée en plusieurs couches :
 
 ### 3.1 Fonctionnalités fonctionnelles
 
-#### ✔ Liste des livres
+#### Liste des livres
 
 * Affichage via `RecyclerView`
 * Chargement depuis l’API
 * Gestion des clics
 
-#### ✔ Détail d’un livre
+#### Détail d’un livre
 
 * Affichage du titre, description et tags
 * Navigation via fragment
 
-#### ✔ Liste des auteurs
+#### Liste des auteurs
 
 * Affichage via `RecyclerView`
 
-#### ✔ Détail d’un auteur
+#### Détail d’un auteur
 
 * Affichage des livres associés
 * Navigation vers le détail d’un livre
