@@ -15,7 +15,7 @@ l'API tourne maintenant sur votre machine. Vous pouvez y accéder à l'addresse 
 
 ## 1. Introduction
 
-Dans le cadre du projet ABC, nous avons développé une application Android permettant d’interagir avec une API de gestion de livres et d’auteurs. L’objectif principal était de concevoir un client mobile respectant une architecture moderne (MVVM), capable d’afficher et manipuler des données issues d’un backend Prisma.
+Dans le cadre du projet ABC, nous avons développé une application Android permettant d’interagir avec une API de gestion de livres et d’auteurs, développée en W41. L’objectif principal était de concevoir un client mobile respectant une architecture moderne (MVVM), capable d’afficher et manipuler des données issues d’un backend Prisma.
 
 Nous avons choisi de privilégier une implémentation propre, structurée et maintenable, même s'il n'y a que les fonctionnalités de lecture de la BDD qui ont été implémentées.
 
